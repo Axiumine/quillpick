@@ -10,6 +10,9 @@ WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 UPSTREAM = "Rizzo-AI-Academy/rizzo-flow"
 USES = re.compile(r"^\s*-?\s*uses:\s*(?P<action>\S+)", re.MULTILINE)
 PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
+# The one exception: the organisation's own review workflow, called by a version tag that only its owners can move, so that
+# a change of that workflow needs no commit here.
+OWN_WORKFLOW = re.compile(r"^Axiumine/qodo-stack/\.github/workflows/pr-agent-review\.yml@v[0-9]+$")
 
 
 def test_there_are_workflows_to_check():
@@ -20,7 +23,7 @@ def test_there_are_workflows_to_check():
 def test_every_action_is_pinned_to_a_full_commit(path):
     actions = USES.findall(path.read_text(encoding="utf-8"))
     assert actions, "the workflow uses no action"
-    assert [action for action in actions if not PINNED.match(action)] == []
+    assert [a for a in actions if not (PINNED.match(a) or OWN_WORKFLOW.match(a))] == []
 
 
 @pytest.mark.parametrize(

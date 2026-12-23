@@ -115,7 +115,8 @@ been run with the real model or a real runtime by this fork**.
 - [#30](https://github.com/Rizzo-AI-Academy/rizzo-flow/pull/30), "CI: OpenSSF Scorecard workflow,
   Dependabot for the actions, README badge", by @giovannimanzoni (a contributor of this fork). The
   workflow and the Dependabot file are pointed at `Axiumine/quillpick`, and a test checks that every
-  action is pinned to a commit. The Scorecard workflow is **manual-only** here (`workflow_dispatch`,
+  action is pinned to a commit (one exception: the own review workflow
+  `Axiumine/qodo-stack`, called by its version tag, which only organisation owners can move). The Scorecard workflow is **manual-only** here (`workflow_dispatch`,
   not push, schedule or branch-protection changes): this repository is registered on GitHub as a
   fork, and the README of the Scorecard action says that running it on a fork is not supported. It
   has **not run yet**, so it may need changes after a first run. The README badge is **not** merged:
