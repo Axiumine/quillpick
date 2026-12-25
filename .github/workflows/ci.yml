@@ -22,7 +22,8 @@ env:
 jobs:
   lint:
     # No MLX here: ruff, mypy and deptry need only the test extra (the MLX imports are optional).
-    runs-on: ubuntu-latest
+    # Dependabot pull requests run on the CI runners outside the LAN (label dependabot-ci).
+    runs-on: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && 'dependabot-ci' || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,7 +40,8 @@ jobs:
 
   test:
     name: test (${{ matrix.os }}, Python ${{ matrix.python }})
-    runs-on: ${{ matrix.os }}
+    # Dependabot pull requests run on the CI runners outside the LAN (label dependabot-ci).
+    runs-on: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(matrix.os, 'ubuntu') && 'dependabot-ci' || matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
